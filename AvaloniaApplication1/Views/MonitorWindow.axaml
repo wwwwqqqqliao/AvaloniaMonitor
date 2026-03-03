@@ -1,0 +1,137 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:componentmodel="using:System.ComponentModel"
+		xmlns:converters="using:Avalonia.Markup.Xaml.Converters"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:vm="clr-namespace:AvaloniaApplication1.ViewModels"
+		xmlns:local="clr-namespace:AvaloniaApplication1.Views"
+		xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Avalonia;assembly=LiveChartsCore.SkiaSharpView.Avalonia"
+		mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+		x:Class="AvaloniaApplication1.MonitorWindow"
+		x:DataType="vm:MonitorViewModel"
+		Title="MonitorWindow"
+		>
+	<Window.Resources>
+		<FontFamily x:Key="iconfont">../Assets/fonts/#iconfont</FontFamily>
+		<ControlTemplate TargetType="RadioButton" x:Key="rbTemp">
+			<Grid ColumnDefinitions="*,*" Background="Transparent" >
+				<Border Grid.Column="0" BorderBrush="#888"  BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="20" Height="20" CornerRadius="10" Margin="6"/>
+				<Border Grid.Column="0" BorderBrush="#888"  BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="20" Height="20" CornerRadius="10" Margin="6"  
+						IsVisible="{Binding IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}"/>
+				<Border Grid.Column="0" Background="#2263b3"  BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" CornerRadius="8" Margin="6" 
+						IsVisible="{Binding IsChecked, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=RadioButton}}"/>
+				
+				<ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}"  FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+			</Grid>
+		</ControlTemplate>
+</Window.Resources>
+
+	<Window.DataContext>
+		<vm:MonitorViewModel/>
+	</Window.DataContext>
+	<Design.DataContext>
+		<vm:MonitorViewModel/>
+	</Design.DataContext>
+	<!--第一行-->
+	<Grid RowDefinitions="50,30,*,1.5*,40" ShowGridLines="True">
+		<Border Background="#2263b3" Grid.Row="0"/>
+		<StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+			<Image Source="/Assets/image/ubuntu.png" Height="32" Width="48"/>
+			<TextBlock Text="制冷系统模块化控制及远程监控系统" Foreground="White"  HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="24"/>
+		</StackPanel>
+		<StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right" >
+			<TextBlock Text="&#xe64e;" FontFamily="{StaticResource iconfont}" FontSize="32" VerticalAlignment="Center" />
+			<TextBlock Text="Ljz" Foreground="White"  HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="32" Margin="15,0"/>
+		</StackPanel>
+
+
+		<!--第二行-->
+		<Border Grid.Row="1" Background="#333333"/>
+		<StackPanel Grid.Row="1"  Orientation="Horizontal" >
+			<Path Data="M0 0 5 4 0 8" Fill="White" VerticalAlignment="Center" Margin="20,0" />
+			<TextBlock Text="三并连螺杆机组控制系统" VerticalAlignment="Center" Foreground="White"/>
+		</StackPanel>
+		<TextBlock Grid.Row="1" Text="{Binding time}"  Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="15,0"/>
+		
+
+		
+		<Border Background="#eaebf0" Grid.Row="2" Grid.RowSpan="2"/>
+		<!--第3行-->
+		<Border Grid.Row="2" Margin="10" BorderBrush="#dfdfdf" CornerRadius="5" BorderThickness="1">
+			<Grid  RowDefinitions="25,*" ShowGridLines="True">
+				
+				<StackPanel HorizontalAlignment="Left" VerticalAlignment="Center"  Orientation="Horizontal" Background="Orange">
+				<TextBlock Text="系统实时"  Foreground="#2263b3" />	
+				</StackPanel>
+				
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"   Orientation="Horizontal"  >
+					<RadioButton Content="数据"   IsChecked="True"  Template="{StaticResource rbTemp}" />
+					<RadioButton Content="曲线"   Margin="5,0" Template="{StaticResource rbTemp}" />
+				</StackPanel>
+
+				<StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"   Orientation="Horizontal"  >
+					<TextBlock Text="增加项目" Foreground="#2263b3"   Margin="10,0"/>
+					<TextBlock Text="展开→" Foreground="#2263b3"   Margin="10,0"/>
+				</StackPanel>
+
+				<ItemsControl Grid.Row="1" ItemsSource="{Binding ItemList}">
+					
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<UniformGrid Columns="3" />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					
+					
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<StackPanel Orientation="Horizontal" Margin="10,2">
+								<TextBlock Text="{Binding  ItemHeader}" FontSize="16" Margin="10,2"/>
+								<TextBlock Text="{Binding Value}" FontSize="16" Foreground="#2263b3" Margin="10,2"/>
+								<TextBlock Text="{Binding Unit}" FontSize="16" Foreground="#2263b3" Margin="10,2"/>
+							</StackPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</Grid>
+		</Border>
+		
+		<!--第4行-->
+		<Border Grid.Row="3" Margin="10" BorderBrush="#dfdfdf" CornerRadius="5" BorderThickness="1">
+			<Grid  RowDefinitions="25,*" ShowGridLines="True">
+				
+				<StackPanel HorizontalAlignment="Left" VerticalAlignment="Center"  Orientation="Horizontal" Background="Orange">
+				<TextBlock Text="压缩机实时"  Foreground="#2263b3" />	
+				</StackPanel>
+				
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"   Orientation="Horizontal"  >
+					<RadioButton Content="数据"   IsChecked="True"  Template="{StaticResource rbTemp}" />
+					<RadioButton Content="曲线"   Margin="5,0" Template="{StaticResource rbTemp}" />
+				</StackPanel>
+
+				<StackPanel HorizontalAlignment="Right" VerticalAlignment="Center"   Orientation="Horizontal"  >
+					<TextBlock Text="增加项目" Foreground="#2263b3"   Margin="10,0"/>
+					<TextBlock Text="展开→" Foreground="#2263b3"   Margin="10,0"/>
+				</StackPanel>
+
+				<!--笛卡尔坐标图-->
+				<lvc:CartesianChart Grid.Row="1" Margin="10" BorderBrush="#dfdfdf" 
+							CornerRadius="5" BorderThickness="1" LegendPosition="Top"
+						Series="{Binding Series}" 
+						XAxes="{Binding XAxes}"
+						YAxes="{Binding YAxes}"
+						>
+			
+			</lvc:CartesianChart>
+
+				
+			</Grid>
+		</Border>
+
+
+
+		<!--第5行-->
+		
+	</Grid>
+</Window>
